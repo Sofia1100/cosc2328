@@ -12,6 +12,19 @@ app.use(express.json());                                 // NEW — IC20: parse 
 
 app.use(express.urlencoded({ extended: true }));
 
+
+const cookieParser = require('cookie-parser');     // ADD — not present yet
+const session      = require('express-session');   // ADD — not present yet
+
+// After existing app.use(express.json()) and app.use(express.urlencoded(...)):
+app.use(cookieParser());                           // ADD — not present yet
+app.use(session({                                  // ADD — not present yet
+  secret: 'cosc2328-secret-key',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 }
+}));
+
 app.use(express.static(path.join(__dirname, "public"))); // serve every file in public/ as a static file
 
 // IC19 — mission status route
@@ -29,6 +42,8 @@ app.get('/ic19/config', (req, res) => {                  // NEW — IC19: GET ro
   });
 });
 
+
+
 app.use('/ic20', require('./routes/ic20-routes'));        // NEW — IC20: mount the IC20 router
 
 app.use("/ic22", require("./routes/ic22-routes"));        // NEW — IC22: mount the IC22 router
@@ -40,6 +55,7 @@ app.use("/ic23", require("./routes/ic23-routes")); // NEW — IC23: mount the IC
 
 app.use('/hw10', require('./routes/hw10-routes'));  // NEW — HW10: mount hw10 router
 
+app.use('/api/hw11', require('./routes/hw11-routes'));  // NEW — HW11
 
 
 app.listen(PORT, "0.0.0.0", () =>                        // 0.0.0.0 makes the server reachable from the droplet

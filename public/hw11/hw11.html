@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HW11 - Monster Arena (AJAX + My Team)</title>
+    <link rel="stylesheet" href="css/hw11.css">
+</head>
+
+<body>
+    <h1>Monster Arena</h1>
+
+    <div id="team-panel"></div>
+    <p id="status"></p>
+
+    <section>
+        <h2>Roster</h2>
+        <button id="clear-team-btn">Clear Team</button>
+        <div id="roster"></div>
+    </section>
+
+    <section>
+        <h2>Recruit a Monster</h2>
+        <form id="recruit-form">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="text" name="species" placeholder="Species" required>
+            <input type="number" name="attack" placeholder="Attack" required>
+            <input type="number" name="defense" placeholder="Defense" required>
+            <input type="number" name="hp" placeholder="HP" required>
+            <button type="submit">Recruit</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Retire by ID</h2>
+        <input type="number" id="retire-id" placeholder="Monster ID">
+        <button id="retire-btn">Retire</button>
+    </section>
+
+    <script src="js/hw11-script.js"></script>
+</body>
+
+</html>
